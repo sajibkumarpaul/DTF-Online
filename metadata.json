@@ -1,5 +1,6 @@
 {
-  "name": "Sell Point",
-  "description": "A comprehensive production-ready SaaS platform for DTF printing and apparel reselling in Bangladesh, featuring a Fabric.js canvas builder, dynamic pricing engine, and reseller wallet management.",
-  "requestFramePermissions": []
+  "name": "T-Shirt Mockup Pro",
+  "description": "A professional T-shirt mockup tool allowing users to design and visualize apparel with a custom canvas editor.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

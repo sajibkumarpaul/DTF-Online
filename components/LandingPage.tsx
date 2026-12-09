@@ -1,13 +1,14 @@
 import React from 'react';
 import { UserRole } from '../types';
-import { Shirt, Rocket, Wallet, CheckCircle } from 'lucide-react';
+import { Shirt, Rocket, Wallet, CheckCircle, Layers, FolderCheck } from 'lucide-react';
 
 interface LandingPageProps {
   onStartBuilding: () => void;
+  onStartRoll?: () => void;
   onLogin: (role: UserRole) => void;
 }
 
-const LandingPage: React.FC<LandingPageProps> = ({ onStartBuilding, onLogin }) => {
+const LandingPage: React.FC<LandingPageProps> = ({ onStartBuilding, onStartRoll, onLogin }) => {
   return (
     <div>
       {/* Hero Section */}
@@ -19,20 +20,26 @@ const LandingPage: React.FC<LandingPageProps> = ({ onStartBuilding, onLogin }) =
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-indigo-600"></span>
               </span>
-              Premium DTF POD Solution
+              Premium DTF POD & Roll Studio
             </div>
             <h1 className="text-5xl lg:text-7xl font-black text-slate-900 leading-tight mb-6">
               Print Your Vision <br />
               <span className="text-indigo-600">Sell Everywhere.</span>
             </h1>
             <p className="text-lg text-slate-500 mb-10 max-w-xl mx-auto lg:mx-0">
-              The only DTF platform in Bangladesh that gives you professional design tools and a built-in reseller system to launch your apparel brand in minutes.
+              The only DTF platform in Bangladesh that gives you professional design tools, instant Google Drive roll uploads with customer-named folders, and a built-in reseller system.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-              <button onClick={onStartBuilding} className="px-8 py-4 bg-indigo-600 text-white rounded-xl font-bold text-lg hover:bg-indigo-700 transition shadow-xl shadow-indigo-100">
-                Create My Design
+              <button onClick={onStartBuilding} className="px-8 py-4 bg-indigo-600 text-white rounded-xl font-bold text-lg hover:bg-indigo-700 transition shadow-xl shadow-indigo-100 cursor-pointer">
+                T-Shirt Designer
               </button>
-              <button onClick={() => onLogin(UserRole.RESELLER)} className="px-8 py-4 bg-white text-slate-900 border-2 border-slate-200 rounded-xl font-bold text-lg hover:border-indigo-600 hover:text-indigo-600 transition">
+              {onStartRoll && (
+                <button onClick={onStartRoll} className="px-8 py-4 bg-slate-900 text-white rounded-xl font-bold text-lg hover:bg-slate-800 transition shadow-xl shadow-slate-200 flex items-center justify-center gap-2 cursor-pointer">
+                  <Layers className="w-5 h-5 text-indigo-400" />
+                  DTF Roll Studio ↗
+                </button>
+              )}
+              <button onClick={() => onLogin(UserRole.RESELLER)} className="px-8 py-4 bg-white text-slate-900 border-2 border-slate-200 rounded-xl font-bold text-lg hover:border-indigo-600 hover:text-indigo-600 transition cursor-pointer">
                 Become a Reseller
               </button>
             </div>
@@ -86,7 +93,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onStartBuilding, onLogin }) =
               <ul className="space-y-4">
                 <li className="flex items-center gap-3 text-slate-600">
                   <CheckCircle className="w-5 h-5 text-indigo-600" />
-                  <span>DTF Printing at only ৳380 per meter</span>
+                  <span>DTF Printing at only ৳0.40 per sq inch</span>
                 </li>
                 <li className="flex items-center gap-3 text-slate-600">
                   <CheckCircle className="w-5 h-5 text-indigo-600" />

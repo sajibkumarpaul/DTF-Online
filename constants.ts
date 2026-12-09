@@ -1,8 +1,8 @@
 
 export const DTF_PRICE_PER_SQ_INCH = 0.40;
 export const INCH_TO_METER = 39.37;
-export const MAX_PRINT_WIDTH_INCH = 11.7; // A3 width
-export const MAX_PRINT_HEIGHT_INCH = 16.5; // A3 height
+export const MAX_PRINT_WIDTH_INCH = 11.3; // 11.3" max print width
+export const MAX_PRINT_HEIGHT_INCH = 16.5; // 16.5" max print height
 
 export const APPAREL_DATA = [
   { id: '1', type: 'Regular', gsm: '160-170', basePrice: 115 },
@@ -14,21 +14,24 @@ export const APPAREL_DATA = [
 
 export const APPAREL_COLORS = [
   { name: 'White', hex: '#FFFFFF' },
-  { name: 'Black', hex: '#1A1A1A' },
-  { name: 'Navy Blue', hex: '#1e293b' },
-  { name: 'Maroon', hex: '#450a0a' },
-  { name: 'Red', hex: '#ef4444' },
-  { name: 'Royal Blue', hex: '#2563eb' },
-  { name: 'Heather Grey', hex: '#cbd5e1' },
+  { name: 'Off-White/Cream', hex: '#F4F1EA' },
+  { name: 'Jet Black', hex: '#141414' },
+  { name: 'Charcoal', hex: '#3D3E42' },
+  { name: 'Navy', hex: '#1F2A44' },
+  { name: 'Olive Green', hex: '#4F583D' },
+  { name: 'Maroon', hex: '#5C1F2B' },
+  { name: 'Sand Beige', hex: '#D6C6B2' },
+  { name: 'Sage', hex: '#9CAF9C' },
+  { name: 'Sky Blue', hex: '#8BB8D9' },
+  { name: 'Dusty Rose', hex: '#C9969B' },
+  { name: 'Mustard', hex: '#D4A039' },
 ];
 
-export const APPAREL_SIZES = ['M', 'L', 'XL', 'XXL'];
+export const PRINTFUL_GARMENT_COLORS = APPAREL_COLORS;
 
-// Using high-quality white t-shirt mockups for the Multiply blend effect
-export const APPAREL_MOCKUPS = {
-  front: 'https://images.printify.com/5c5c009d6634c400085a5385?s=1024&v=1',
-  back: 'https://images.printify.com/5c5c00ab6634c4000c1445b2?s=1024&v=1'
-};
+export const GARMENT_STUDIO_BG = '#f6f5f0';
+
+export const APPAREL_SIZES = ['M', 'L', 'XL', 'XXL'];
 
 export const PAYMENT_METHODS = [
   { id: 'bkash', name: 'bKash', logo: 'https://seeklogo.com/images/B/bkash-logo-FBB258B90F-seeklogo.com.png' },

@@ -6,7 +6,7 @@ interface LayoutProps {
   children: React.ReactNode;
   user: User | null;
   onLogout: () => void;
-  onNavigate: (view: 'landing' | 'builder' | 'dashboard') => void;
+  onNavigate: (view: 'landing' | 'builder' | 'roll' | 'dashboard' | 'checkout') => void;
   cart: CartItem[];
   onRemoveFromCart: (id: string) => void;
   isCartOpen: boolean;
@@ -39,11 +39,14 @@ const Layout: React.FC<LayoutProps> = ({
               </span>
             </div>
 
-            <div className="hidden lg:flex items-center space-x-10">
-              <button onClick={() => onNavigate('landing')} className="text-slate-500 hover:text-indigo-600 font-bold transition">Home</button>
-              <button onClick={() => onNavigate('builder')} className="text-slate-500 hover:text-indigo-600 font-bold transition">Designer</button>
-              <button className="text-slate-500 hover:text-indigo-600 font-bold transition">Apparel</button>
-              <button className="text-slate-500 hover:text-indigo-600 font-bold transition">Bulk Orders</button>
+            <div className="hidden lg:flex items-center space-x-8">
+              <button onClick={() => onNavigate('landing')} className="text-slate-500 hover:text-indigo-600 font-bold transition cursor-pointer">Home</button>
+              <button onClick={() => onNavigate('builder')} className="text-slate-500 hover:text-indigo-600 font-bold transition cursor-pointer">T-Shirt Designer</button>
+              <button onClick={() => onNavigate('roll')} className="text-indigo-600 font-black px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 rounded-xl transition flex items-center gap-1.5 cursor-pointer">
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                DTF Roll Studio
+              </button>
+              <button onClick={() => onNavigate('builder')} className="text-slate-500 hover:text-indigo-600 font-bold transition cursor-pointer">Apparel</button>
             </div>
 
             <div className="flex items-center space-x-6">
@@ -108,9 +111,20 @@ const Layout: React.FC<LayoutProps> = ({
               ) : (
                 cart.map((item) => (
                   <div key={item.id} className="group p-4 rounded-2xl bg-slate-50 border border-slate-100 flex gap-4 hover:border-indigo-200 transition-all">
-                    <div className="w-20 h-20 bg-white rounded-xl border border-slate-100 overflow-hidden flex-shrink-0 flex items-center justify-center">
-                       {/* Simplified Preview Placeholder */}
-                       <Brush className="w-8 h-8 text-slate-200" />
+                    <div
+                      className="w-20 h-20 rounded-xl border border-slate-200 overflow-hidden flex-shrink-0 flex flex-col items-center justify-center relative"
+                      style={{ backgroundColor: item.colorHex || '#f8fafc' }}
+                    >
+                      <Brush
+                        className={`w-7 h-7 ${
+                          item.colorHex &&
+                          (item.colorHex.toLowerCase() === '#141414' ||
+                            item.colorHex.toLowerCase() === '#1f2a44' ||
+                            item.colorHex.toLowerCase() === '#5c1f2b')
+                            ? 'text-white/70'
+                            : 'text-slate-400'
+                        }`}
+                      />
                     </div>
                     <div className="flex-grow">
                       <div className="flex justify-between items-start">
@@ -126,6 +140,11 @@ const Layout: React.FC<LayoutProps> = ({
                         {item.color && <span className="text-[10px] font-bold px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-500 uppercase">{item.color}</span>}
                         {item.size && <span className="text-[10px] font-bold px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-500 uppercase">{item.size}</span>}
                         <span className="text-[10px] font-bold px-1.5 py-0.5 bg-indigo-50 border border-indigo-100 rounded text-indigo-600 uppercase">Qty: {item.quantity}</span>
+                        {item.driveFolderName && (
+                          <span className="text-[10px] font-bold px-1.5 py-0.5 bg-emerald-50 border border-emerald-200 rounded text-emerald-700">
+                            📁 {item.driveFolderName}
+                          </span>
+                        )}
                       </div>
                       <div className="mt-3 flex justify-between items-end">
                         <span className="text-[10px] text-slate-400 font-bold uppercase tracking-widest">Total</span>
@@ -143,7 +162,10 @@ const Layout: React.FC<LayoutProps> = ({
                   <span className="text-slate-500 font-bold uppercase tracking-widest text-xs">Subtotal</span>
                   <span className="text-2xl font-black text-slate-900">৳{Math.round(cartTotal).toLocaleString()}</span>
                 </div>
-                <button className="w-full py-4 bg-indigo-600 text-white rounded-2xl font-black text-lg hover:bg-indigo-700 transition shadow-xl shadow-indigo-100 flex items-center justify-center gap-2">
+                <button 
+                  onClick={() => { setIsCartOpen(false); onNavigate('checkout'); }}
+                  className="w-full py-4 bg-indigo-600 text-white rounded-2xl font-black text-lg hover:bg-indigo-700 transition shadow-xl shadow-indigo-100 flex items-center justify-center gap-2"
+                >
                   Proceed to Checkout
                 </button>
                 <p className="text-center text-[10px] text-slate-400 font-bold uppercase tracking-widest">Free delivery on orders over ৳5000</p>
@@ -174,10 +196,10 @@ const Layout: React.FC<LayoutProps> = ({
           <div>
             <h4 className="text-white font-black uppercase tracking-widest text-xs mb-6">Platform</h4>
             <ul className="space-y-4 font-bold text-sm">
-              <li className="hover:text-indigo-400 transition cursor-pointer">Custom Designer</li>
+              <li onClick={() => onNavigate('builder')} className="hover:text-indigo-400 transition cursor-pointer">Custom Designer</li>
+              <li onClick={() => onNavigate('roll')} className="hover:text-indigo-400 transition cursor-pointer text-indigo-400">DTF Roll Studio & Drive Upload ↗</li>
               <li className="hover:text-indigo-400 transition cursor-pointer">GSM Guide</li>
               <li className="hover:text-indigo-400 transition cursor-pointer">Reseller Program</li>
-              <li className="hover:text-indigo-400 transition cursor-pointer">Bulk DTF Rolls</li>
             </ul>
           </div>
           <div>

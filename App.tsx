@@ -2,14 +2,17 @@ import React, { useState, useEffect } from 'react';
 import { User, UserRole, CartItem } from './types';
 import Layout from './components/Layout';
 import CanvasBuilder from './components/CanvasBuilder';
+import DtfRollSection from './components/DtfRollSection';
 import LandingPage from './components/LandingPage';
 import ResellerDashboard from './components/ResellerDashboard';
 import AdminDashboard from './components/AdminDashboard';
 import CustomerDashboard from './components/CustomerDashboard';
 
+import CheckoutPage from './components/CheckoutPage';
+
 const App: React.FC = () => {
   const [user, setUser] = useState<User | null>(null);
-  const [currentView, setCurrentView] = useState<'landing' | 'builder' | 'dashboard'>('landing');
+  const [currentView, setCurrentView] = useState<'landing' | 'builder' | 'roll' | 'dashboard' | 'checkout'>('landing');
   const [cart, setCart] = useState<CartItem[]>([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
 
@@ -63,11 +66,25 @@ const App: React.FC = () => {
 
   const renderContent = () => {
     if (currentView === 'landing') {
-      return <LandingPage onStartBuilding={() => setCurrentView('builder')} onLogin={handleLogin} />;
+      return (
+        <LandingPage 
+          onStartBuilding={() => setCurrentView('builder')} 
+          onStartRoll={() => setCurrentView('roll')}
+          onLogin={handleLogin} 
+        />
+      );
     }
 
     if (currentView === 'builder') {
       return <CanvasBuilder onBack={() => setCurrentView('landing')} onAddToCart={addToCart} />;
+    }
+
+    if (currentView === 'roll') {
+      return <DtfRollSection onBack={() => setCurrentView('landing')} onAddToCart={addToCart} />;
+    }
+
+    if (currentView === 'checkout') {
+      return <CheckoutPage cart={cart} onBack={() => setCurrentView('builder')} onComplete={() => { clearCart(); setCurrentView('landing'); }} />;
     }
 
     if (currentView === 'dashboard' && user) {
